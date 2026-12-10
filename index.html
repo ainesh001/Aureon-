@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b11">
+  <meta name="description" content="Aureon — your AI business command center.">
+  <title>Aureon | Business OS</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="advanced.css">
+  <link rel="stylesheet" href="revenue-engine.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="aureon-icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="dashboard"><span class="brand-symbol">✳</span><span>AUREON<small>BUSINESS OS</small></span></a>
+      <div class="workspace-switch"><span class="workspace-avatar">A</span><span><b id="workspaceName">Aureon Studio</b><small>Personal workspace</small></span><span class="switch-arrow">⌄</span></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" id="sideNav">
+        <button class="nav-item active" data-view="dashboard"><span>◫</span> Overview</button>
+        <button class="nav-item" data-view="leads"><span>◎</span> Lead CRM <span class="nav-count" id="leadCount">0</span></button>
+        <button class="nav-item" data-view="tasks"><span>☷</span> Tasks <span class="nav-count" id="taskCount">0</span></button>
+        <button class="nav-item" data-view="workflows"><span>⌘</span> Workflows</button>
+        <button class="nav-item" data-view="assistant"><span>✦</span> AI Assistant <span class="new-badge">AI</span></button>
+      </nav>
+      <div class="side-label">MANAGE</div>
+      <nav class="side-nav">
+        <button class="nav-item" data-view="analytics"><span>▥</span> Analytics</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="plan-card"><div class="plan-top"><span class="plan-icon">✧</span><span class="plan-label">LOCAL MVP</span></div><b>Your workspace is ready</b><p>Data stays in this browser.</p><button class="upgrade-btn" data-view="settings">Configure business ↗</button></div>
+        <div class="profile-row"><div class="profile-avatar">A</div><div><b id="profileName">Aureon Owner</b><small>Workspace admin</small></div><button class="profile-menu" id="profileMenu" aria-label="Profile options">···</button></div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><i>/</i><b id="pageName">Overview</b></div>
+        <div class="top-actions"><button class="icon-btn" id="commandBtn" title="Command palette (Ctrl+K)">⌕</button><button class="icon-btn" id="notificationBtn" title="Recent activity">♧</button><span class="system-status"><i></i> All systems normal</span><button class="icon-btn" id="exportBtn" title="Export workspace">⇩</button><button class="top-avatar" id="topAvatar">A</button></div>
+      </header>
+      <main class="content" id="appContent" tabindex="-1"></main>
+      <footer class="app-footer"><span>© <span id="year"></span> Aureon Business OS</span><span>Local workspace · <b>v0.1</b></span></footer>
+    </div>
+  </div>
+  <div class="command-overlay hidden" id="commandOverlay" role="dialog" aria-modal="true" aria-label="Aureon command palette">
+    <div class="command-palette"><div class="command-search-row"><span>⌕</span><input id="commandSearch" placeholder="Search actions, leads, tasks…" autocomplete="off"><kbd>ESC</kbd></div><div class="command-results" id="commandResults"></div><div class="command-hint"><span>↑ ↓ navigate</span><span>↵ select</span><span>Ctrl K open</span></div></div>
+  </div>
+  <aside class="notification-drawer hidden" id="notificationDrawer"><div class="drawer-head"><div><b>Activity center</b><small>Recent workspace events</small></div><button class="icon-btn" id="notificationClose" aria-label="Close notifications">×</button></div><div id="notificationItems"></div></aside>
+  <button class="quick-fab" id="quickFab" title="Quick actions" aria-label="Quick actions">＋</button>
+  <div class="toast" id="toast" role="status"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">Create</h2><button class="icon-btn" id="modalClose" aria-label="Close">×</button></div><div id="modalBody"></div></section>
+  </div>
+  <script src="script.js"></script>
+  <script src="enhancements.js"></script>
+  <script src="advanced.js"></script>
+  <script src="revenue-engine.js"></script>
+  <script>if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+</body>
+</html>
